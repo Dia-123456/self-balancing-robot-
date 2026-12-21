@@ -4,10 +4,12 @@
 
 ![Balance Bot](docs/images/robot.png)
 
-The phone lies flat on top of the robot and feels it lean. It sends the lean over Bluetooth to the
-motor board, which works out how hard to push and drives two NEMA17 stepper motors to roll the wheels
-back under the robot. Board A checks the balance 200 times a second. No separate IMU sensor is needed:
-the phone is the sensor, and the phone app is also the remote control, the tuning screen and a run logger.
+The phone lies flat on top of the robot and senses when it starts to lean. It sends this to the motor
+board over Bluetooth. The board then turns the two wheels to move them back under the robot, so it stays
+upright. It does this 200 times every second.
+
+You don't need a separate tilt sensor, because the phone does that job. The phone app is also used to start
+and stop the robot, change its settings and see how each run went.
 
 ## How it works
 
