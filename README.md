@@ -99,14 +99,6 @@ The motors stop when you tap **STOP**, when the robot leans past the fall angle,
 150 ms, when the wheels run at the speed limit for 1.5 s, or when you close the app. Board B stops its wheel if it
 hears nothing from board A for 300 ms. Balancing speed is capped at 150 rpm in the firmware.
 
-## Serial commands (USB, 115200 baud)
-
-| Command | What it does |
-|---|---|
-| `role A` / `role B` | set the board's role and node ID, save, restart |
-| `info` | print role, settings and gains |
-| `plot on` / `plot off` | board A: stream controller data at 100 Hz |
-
 ## Building from source
 
 **Firmware** (Arduino IDE or arduino-cli)
