@@ -4,6 +4,8 @@
 
 ![Balance Bot](docs/images/robot.png)
 
+![The finished robot with the phone strapped on top, powered from a 24 V bench supply](docs/images/robot-photo.jpg)
+
 The phone lies flat on top of the robot and senses when it starts to lean. It sends this to the motor
 board over Bluetooth. The board then turns the two wheels to move them back under the robot, so it stays
 upright. It does this 200 times every second.
