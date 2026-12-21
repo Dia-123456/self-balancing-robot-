@@ -50,7 +50,13 @@ and stop the robot, change its settings and see how each run went.
 ## Quick start
 
 1. **Print and build** the robot: [`hardware/PRINT_GUIDE.md`](hardware/PRINT_GUIDE.md).
-   The board on the **right** wheel (seen from behind) is **board A**, the **left** one is **board B**.
+   **Which board is A and which is B:** the robot looks the same from the front and the back, so first pick one
+   side as the **front** and mark it with tape. Then stand **behind** the robot, facing the front, as if you were
+   about to push it:
+   - the wheel on your **right hand** side is the **right wheel**, and its board is **board A**
+   - the wheel on your **left hand** side is the **left wheel**, and its board is **board B**
+
+   Write **A** and **B** on the boards so you don't mix them up later.
 2. **Wire it:** 24 V to both boards; CAN-H to CAN-H, CAN-L to CAN-L, GND to GND between the boards.
    The 24 V power must be **on** whenever a board is plugged into the computer. USB alone does not power it.
 3. **Flash both boards** with the same file, in Google Chrome:
