@@ -1,0 +1,14 @@
+# Android build output
+app/android-app/.gradle/
+app/android-app/build/
+app/android-app/app/build/
+app/android-app/local.properties
+app/android-app/.idea/
+*.iml
+
+# Arduino build output
+firmware/BalanceBot/build/
+
+# OS files
+.DS_Store
+Thumbs.db
