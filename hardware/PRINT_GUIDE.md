@@ -11,8 +11,8 @@ Every part is already turned the right way up. **No supports needed** on any par
 | `plate2_PETG_wheels_topdeck.3mf` | PETG | 2 wheel rims, top deck |
 | `plate3_TPU_tires.3mf` | TPU 95A | 2 tires |
 
-The top deck can be printed (plate 2) **or** laser-cut from 3 mm acrylic (`top_deck_acrylic_3mm.dxf`
-in this folder). Same holes either way.
+The top deck can be printed (plate 2) **or** laser-cut from 3 mm acrylic ([`cad/top_deck_acrylic_3mm.dxf`](cad/top_deck_acrylic_3mm.dxf)).
+Same holes either way.
 
 ## Open in Bambu Studio
 

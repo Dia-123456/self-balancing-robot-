@@ -1,0 +1,111 @@
+BALANCE BOT - SOFTWARE SETUP
+============================
+
+You need 2 files from this repository:
+  firmware/prebuilt/BalanceBot-firmware.bin   goes on BOTH motor boards
+  app/prebuilt/BalanceBot-app.apk             goes on your Android phone
+
+You also need: a computer with Google Chrome, a USB-C cable, your phone,
+and the robot built, with the 24 V power connected.
+(The board does not work on USB alone. The 24 V must be ON.)
+
+
+STEP 1 - Put the firmware on board A (right wheel)
+--------------------------------------------------
+1. Switch ON the 24 V power.
+2. Plug the board into the computer with the USB-C cable.
+3. In Chrome, open:  https://espressif.github.io/esptool-js/
+4. Click "Connect". Pick the board from the list.
+5. Click "Erase Flash". Wait until it finishes.
+6. In the box under "Flash Address", delete 0x1000 and type:  0x0
+   !! CHECK IT TWICE. If you leave 0x1000, the board will not start. !!
+7. Next to it, click "Choose File" and pick  BalanceBot-firmware.bin
+8. Click "Program". Wait until it is done.
+   The last line says "Hard resetting via RTS pin...". That is normal.
+9. Click "Disconnect".
+
+HOW TO KNOW IT WORKED:
+   The board stays connected and the computer is quiet.
+   If the computer keeps making the USB "connect / disconnect" sound,
+   and the board keeps disappearing from the Connect list,
+   the address was wrong. The board is not damaged: do Step 1 again with 0x0.
+
+
+STEP 2 - Do the same for board B (left wheel)
+---------------------------------------------
+Unplug board A. Plug in board B. Do Step 1 again with the same file.
+
+
+STEP 3 - Tell each board which wheel it is
+------------------------------------------
+Stand BEHIND the robot. Find the RIGHT wheel and the LEFT wheel.
+
+1. In Chrome, open:  https://googlechromelabs.github.io/serial-terminal/
+2. Set "Baud rate" to 115200.
+   Tick "Local echo" (so you can see what you type).
+   Tick "Convert EOL" (so the lines are neat).
+3. Plug in board A (RIGHT wheel). Click "Connect" and pick the board.
+4. Lines of numbers (like  61 0 0000...) move fast in the black box.
+   That is normal: the board is sending its status.
+5. Click once in the black box. You don't need to see your typing.
+   Type   role A   and press Enter.
+   The board answers:   # role A saved (node 1). Restarting...
+   The numbers stop for a moment, because the board restarts.
+6. Click "Disconnect", then "Connect" again and pick the board.
+7. Type   info   and press Enter. Look for the line that starts with #:
+      # ROLE A: node 1, right wheel, invert_dir=0
+8. Click "Disconnect". Unplug board A.
+
+9. Plug in board B (LEFT wheel). Do steps 3 to 8 again, but type   role B
+   The info answer must be:
+      # ROLE B: node 2, left wheel, invert_dir=1
+
+A freshly flashed board always starts as role A,
+so board B must ALWAYS get "role B".
+The boards remember their role after you switch them off.
+
+
+STEP 4 - Put the app on your phone
+----------------------------------
+1. Copy BalanceBot-app.apk to your phone.
+2. Tap it to install. If the phone asks, allow it.
+3. Turn on Bluetooth. Open the app. Tap "Connect".
+
+
+STEP 5 - Teach the robot what "straight" is
+-------------------------------------------
+Lift the robot so the wheels do NOT touch anything.
+
+1. Hold the robot straight up. Tap "Set upright".
+2. Lean the robot FORWARD a little.
+   Look at the tilt number on the screen.
+   - It goes UP (more than 0)?  Good.
+   - It goes DOWN (less than 0)? Tick "Reverse tilt direction".
+
+
+STEP 6 - Type in the settings
+-----------------------------
+Open the "Tune" tab. Choose the Output mode FIRST, then type in the rest:
+
+   Output mode  =  Acceleration
+   Kp = 60      Ki = 83      Kd = 40
+   I limit = 3000
+   Kv = 0.004   Kx = 0.004
+   R = 60
+   Max accel = 20000
+   Fall angle = 45
+
+Tap "Save to robot".
+
+
+STEP 7 - Let it balance!
+------------------------
+1. Put the robot on the floor. Hold it straight up.
+2. Tap "START BALANCING".
+3. Slowly let go.
+
+It will fall the first few times. That is normal. Keep trying.
+
+To stop: tap "STOP". It also stops by itself when it falls over.
+
+The full illustrated guide is  docs/BalanceBot-Build-Guide.docx

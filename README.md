@@ -65,12 +65,24 @@ and stop the robot, change its settings and see how each run went.
    1. Open <https://espressif.github.io/esptool-js/>, click **Connect** and pick the board.
    2. Click **Erase Flash**.
    3. Set **Flash Address** to `0x0` (not `0x1000`), choose `firmware/prebuilt/BalanceBot-firmware.bin`, click **Program**.
+      At the end it says `Hard resetting via RTS pin...`. That is normal.
    4. Repeat for the other board.
+
+   **Check that it worked:** the board stays connected and the computer is quiet. If the computer keeps making
+   the USB connect/disconnect sound, and the board keeps disappearing from the **Connect** list, the address was
+   wrong. The board is not damaged: flash it again at `0x0`.
 4. **Give each board its role** (this also sets its node ID):
-   1. Open <https://googlechromelabs.github.io/serial-terminal/>, baud rate **115200**, tick **Local echo**.
-   2. Right-wheel board: type `role A`. Left-wheel board: type `role B`. Each board saves it and restarts.
-   3. Reconnect and type `info` to check:
-      `ROLE A: node 1, right wheel, invert_dir=0` / `ROLE B: node 2, left wheel, invert_dir=1`
+   1. Open <https://googlechromelabs.github.io/serial-terminal/>, baud rate **115200**, tick **Local echo** and
+      **Convert EOL**.
+   2. Lines of numbers (`61 0 0000...`) scroll fast. That is the board's status and is normal. Click in the black
+      box and type even if you can't see your typing.
+   3. Right-wheel board: type `role A`. Left-wheel board: type `role B`. The board answers
+      `# role A saved (node 1). Restarting...` and restarts.
+   4. Reconnect and type `info` to check:
+      `# ROLE A: node 1, right wheel, invert_dir=0` / `# ROLE B: node 2, left wheel, invert_dir=1`
+
+   A freshly flashed board always starts as role A, so board B must always get `role B`.
+   Step-by-step instructions are in [`docs/START_HERE.txt`](docs/START_HERE.txt).
 5. **Install the app:** copy `app/prebuilt/BalanceBot-app.apk` to the phone, install it, turn on Bluetooth and tap **Connect**.
 6. **Test the wheels** (Motors tab, wheels off the ground), then lay the phone flat on the top deck,
    screen up, long side along the wheel axle, and strap it down tightly.
@@ -128,3 +140,7 @@ min SDK 26).
 ## Links
 
 - CANStepper documentation: <https://docs.grafito.in>
+
+## License
+
+[MIT](LICENSE)
